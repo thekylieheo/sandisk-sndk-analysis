@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SanDisk (SNDK) — 투자 분석 & 목표 주가 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+:root{
+  --sd:#FF0066;--sd-d:#CC0052;--sd-l:#FF4D94;
+  --blue:#3B5FFF;--cyan:#00E5FF;--green:#00E676;--red:#FF5252;--gold:#FFD700;--purple:#B388FF;
+  --bg:#060812;--card:rgba(255,255,255,.04);--cb:rgba(255,255,255,.08);
+  --t:#C0C8DA;--b:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--t);overflow-x:hidden;line-height:1.7;}
+.bg-orbs{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.12;animation:of 24s ease-in-out infinite;}
+.orb:nth-child(1){width:600px;height:600px;background:var(--sd);top:-12%;left:-8%;animation-delay:0s;}
+.orb:nth-child(2){width:450px;height:450px;background:var(--blue);top:40%;right:-6%;animation-delay:-7s;}
+.orb:nth-child(3){width:400px;height:400px;background:var(--purple);bottom:-8%;left:30%;animation-delay:-14s;}
+.orb:nth-child(4){width:350px;height:350px;background:var(--cyan);top:25%;left:55%;animation-delay:-3s;}
+@keyframes of{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(30px,-40px) scale(1.08);}66%{transform:translate(-25px,35px) scale(.94);}}
+.container{max-width:1100px;margin:0 auto;padding:0 20px;position:relative;z-index:1;}
+section{padding:80px 0;}
+
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 20px;}
+.hero-content{max-width:850px;}
+.badge{display:inline-block;padding:8px 24px;border-radius:50px;background:linear-gradient(135deg,var(--sd),var(--sd-d));font-size:.78rem;font-weight:700;color:#fff;margin-bottom:22px;letter-spacing:1.5px;text-transform:uppercase;}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;color:var(--b);line-height:1.3;margin-bottom:18px;}
+.hero h1 .hl{color:var(--sd);}
+.hero p{font-size:1.05rem;color:rgba(255,255,255,.45);max-width:650px;margin:0 auto 30px;}
+.hero-stats{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.hs{padding:16px 22px;border-radius:14px;background:var(--card);border:1px solid var(--cb);text-align:center;min-width:120px;}
+.hs .hsv{font-size:1.5rem;font-weight:900;} .hs .hsl{font-size:.65rem;color:rgba(255,255,255,.35);margin-top:2px;}
+
+.sl{display:inline-block;padding:6px 18px;border-radius:30px;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;background:linear-gradient(135deg,var(--sd),var(--sd-d));color:#fff;}
+.st{font-size:clamp(1.4rem,4vw,2.3rem);font-weight:900;color:var(--b);margin-bottom:12px;line-height:1.3;}
+.sd-desc{font-size:.9rem;color:rgba(255,255,255,.4);margin-bottom:36px;max-width:700px;}
+
+.card{background:var(--card);border:1px solid var(--cb);border-radius:20px;padding:28px;backdrop-filter:blur(8px);transition:transform .3s,border-color .3s;}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.15);}
+
+/* Metric Grid */
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;}
+.mi{text-align:center;padding:18px 12px;background:var(--card);border:1px solid var(--cb);border-radius:14px;}
+.mi .mv{font-size:1.4rem;font-weight:900;} .mi .ml{font-size:.62rem;color:rgba(255,255,255,.3);margin-top:3px;text-transform:uppercase;letter-spacing:.5px;}
+
+/* Revenue Bars */
+.bc{margin-bottom:12px;} .br{display:flex;justify-content:space-between;margin-bottom:4px;}
+.bl{font-size:.82rem;font-weight:500;color:var(--b);} .bv{font-size:.82rem;font-weight:700;}
+.bt{height:11px;background:rgba(255,255,255,.04);border-radius:11px;overflow:hidden;}
+.bf{height:100%;border-radius:11px;width:0;transition:width 1.6s cubic-bezier(.25,.46,.45,.94);}
+
+/* Scenario Cards */
+.sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.sc{padding:28px 20px;border-radius:18px;text-align:center;background:var(--card);border:1px solid var(--cb);}
+.sc .sc-l{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;}
+.sc .sc-p{font-size:2rem;font-weight:900;margin-bottom:6px;}
+.sc .sc-u{font-size:.78rem;font-weight:700;margin-bottom:10px;}
+.sc .sc-d{font-size:.76rem;color:rgba(255,255,255,.4);line-height:1.6;}
+.sc.bull{border-color:rgba(0,230,118,.3);} .sc.bull .sc-l,.sc.bull .sc-u{color:var(--green);} .sc.bull .sc-p{color:var(--green);}
+.sc.base{border-color:rgba(255,0,102,.3);} .sc.base .sc-l,.sc.base .sc-u{color:var(--sd);} .sc.base .sc-p{color:var(--sd);}
+.sc.bear{border-color:rgba(255,82,82,.3);} .sc.bear .sc-l,.sc.bear .sc-u{color:var(--red);} .sc.bear .sc-p{color:var(--red);}
+
+/* Analyst Targets */
+.at-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+.at-card{padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--cb);display:flex;justify-content:space-between;align-items:center;}
+.at-card .at-firm{font-size:.85rem;font-weight:700;color:var(--b);}
+.at-card .at-date{font-size:.65rem;color:rgba(255,255,255,.3);}
+.at-card .at-price{font-size:1.2rem;font-weight:900;}
+
+/* Catalyst / Risk */
+.cr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;}
+.cr{padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--cb);transition:transform .3s;}
+.cr:hover{transform:translateY(-2px);}
+.cr .cr-i{font-size:1.3rem;margin-bottom:8px;}
+.cr h4{font-size:.95rem;font-weight:700;color:var(--b);margin-bottom:4px;}
+.cr p{font-size:.78rem;color:rgba(255,255,255,.45);}
+.cr.cat{border-left:3px solid var(--green);} .cr.rsk{border-left:3px solid var(--red);}
+
+/* Revenue Segment */
+.seg-row{display:flex;height:40px;border-radius:12px;overflow:hidden;margin-bottom:8px;}
+.seg{display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff;min-width:40px;}
+
+/* Compare Table */
+.ct{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:.82rem;}
+.ct th{padding:10px 14px;text-align:left;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.3);}
+.ct td{padding:12px 14px;background:var(--card);border-top:1px solid var(--cb);border-bottom:1px solid var(--cb);}
+.ct td:first-child{border-left:1px solid var(--cb);border-radius:10px 0 0 10px;font-weight:700;color:var(--b);}
+.ct td:last-child{border-right:1px solid var(--cb);border-radius:0 10px 10px 0;}
+
+/* Verdict */
+.verdict{padding:50px 30px;text-align:center;border-radius:24px;border:1px solid rgba(255,0,102,.2);background:linear-gradient(135deg,rgba(255,0,102,.06),rgba(59,95,255,.04));}
+.verdict .vl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:3px;color:var(--sd);margin-bottom:14px;}
+.verdict h2{font-size:clamp(1.3rem,3.5vw,2rem);font-weight:900;color:var(--b);margin-bottom:14px;line-height:1.4;}
+.verdict p{font-size:.9rem;color:rgba(255,255,255,.5);max-width:650px;margin:0 auto;}
+
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  .sc-grid{grid-template-columns:1fr;} .at-grid{grid-template-columns:1fr 1fr;} .mg{grid-template-columns:repeat(3,1fr);}
+  .cr-grid{grid-template-columns:1fr;} .ct{font-size:.75rem;}
+}
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb"></div><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+
+<!-- HERO -->
+<div class="hero">
+<div class="hero-content fade-up">
+  <div class="badge">SanDisk Investment Analysis 2026</div>
+  <h1><span class="hl">SanDisk (SNDK)</span><br>IPO $38 → $2,210 — 57배의 기적</h1>
+  <p>WD에서 분리된 지 16개월 만에 5,640% 상승. AI 스토리지 슈퍼사이클의 최대 수혜주. 지금 들어가도 될까? 목표 주가와 리스크를 분석합니다.</p>
+  <div class="hero-stats">
+    <div class="hs"><div class="hsv" style="color:var(--sd);">$2,210</div><div class="hsl">현재가 (6/20)</div></div>
+    <div class="hs"><div class="hsv" style="color:var(--sd);">$323.5B</div><div class="hsl">시가총액</div></div>
+    <div class="hs"><div class="hsv" style="color:var(--green);">+5,640%</div><div class="hsl">IPO 이후 수익률</div></div>
+    <div class="hs"><div class="hsv" style="color:var(--cyan);">13.1x</div><div class="hsl">Forward P/E</div></div>
+    <div class="hs"><div class="hsv" style="color:var(--gold);">$42B</div><div class="hsl">계약 백로그</div></div>
+  </div>
+</div>
+</div>
+
+<!-- SECTION 1: 핵심 지표 -->
+<section>
+<div class="container">
+  <div class="fade-up">
+    <div class="sl">Key Metrics</div>
+    <div class="st">핵심 투자 지표</div>
+  </div>
+  <div class="mg fade-up">
+    <div class="mi"><div class="mv" style="color:var(--sd);">$2,210</div><div class="ml">현재가</div></div>
+    <div class="mi"><div class="mv" style="color:var(--sd);">$323.5B</div><div class="ml">시가총액</div></div>
+    <div class="mi"><div class="mv">73.6x</div><div class="ml">Trailing P/E</div></div>
+    <div class="mi"><div class="mv" style="color:var(--green);">13.1x</div><div class="ml">Forward P/E</div></div>
+    <div class="mi"><div class="mv" style="color:var(--green);">7.34x</div><div class="ml">NTM EV/EBITDA</div></div>
+    <div class="mi"><div class="mv" style="color:var(--green);">0.04</div><div class="ml">PEG Ratio</div></div>
+    <div class="mi"><div class="mv">$40 → $2,219</div><div class="ml">52주 범위</div></div>
+    <div class="mi"><div class="mv" style="color:var(--green);">+800%</div><div class="ml">YTD 수익률</div></div>
+  </div>
+
+  <div class="card fade-up" style="margin-top:24px;padding:20px;border-left:3px solid var(--cyan);">
+    <p style="font-size:.85rem;color:rgba(255,255,255,.55);"><strong style="color:var(--cyan);">핵심 포인트:</strong> Trailing P/E 73.6x와 Forward P/E 13.1x의 극단적 괴리는 이익이 폭발적으로 성장 중임을 의미합니다. NTM EV/EBITDA 7.34x는 이 성장률 대비 <strong>매우 저렴한</strong> 수준입니다. PEG 0.04는 성장 대비 가격이 아직 따라잡지 못했다는 신호입니다.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECTION 2: 분기별 실적 -->
+<section>
+<div class="container">
+  <div class="fade-up">
+    <div class="sl">Financial Performance</div>
+    <div class="st">폭발적 실적 — 분기별 성장 궤적</div>
+    <div class="sd-desc">4분기 만에 매출 3.5배, 마진 22% → 78%. 반도체 역사상 가장 가파른 실적 개선</div>
+  </div>
+
+  <!-- Revenue Bars -->
+  <div class="card fade-up" style="margin-bottom:24px;">
+    <h3 style="font-size:1rem;font-weight:700;color:var(--b);margin-bottom:16px;">분기별 매출 추이 (FY2026)</h3>
+    <div class="bc"><div class="br"><span class="bl">Q1 FY26 (Oct 2025)</span><span class="bv" style="color:var(--sd);">$2.31B</span></div><div class="bt"><div class="bf" data-width="28" style="background:var(--sd-d);"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">Q2 FY26 (Jan 2026)</span><span class="bv" style="color:var(--sd);">$3.03B</span></div><div class="bt"><div class="bf" data-width="37" style="background:linear-gradient(90deg,var(--sd-d),var(--sd));"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">Q3 FY26 (Apr 2026)</span><span class="bv" style="color:var(--sd);">$5.95B</span></div><div class="bt"><div class="bf" data-width="72" style="background:linear-gradient(90deg,var(--sd),var(--sd-l));"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">Q4 FY26 가이던스 (Jul 2026)</span><span class="bv" style="color:var(--green);">$7.75-8.25B</span></div><div class="bt"><div class="bf" data-width="97" style="background:linear-gradient(90deg,var(--sd-l),var(--green));"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">FY2026E 전체</span><span class="bv" style="color:var(--gold);">~$19.6B</span></div><div class="bt"><div class="bf" data-width="45" style="background:linear-gradient(90deg,var(--gold),var(--sd));"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">FY2027E 전체</span><span class="bv" style="color:var(--green);">~$43.5B (+122%)</span></div><div class="bt"><div class="bf" data-width="100" style="background:linear-gradient(90deg,var(--green),var(--cyan));"></div></div></div>
+  </div>
+
+  <!-- Key Financials Grid -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;" class="fade-up">
+    <div class="card" style="text-align:center;padding:18px;">
+      <div style="font-size:.6rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px;">Q3 매출총이익률</div>
+      <div style="font-size:1.6rem;font-weight:900;color:var(--green);margin:6px 0;">78.4%</div>
+      <div style="font-size:.7rem;color:rgba(255,255,255,.4);">4분기 전 22.7%에서</div>
+    </div>
+    <div class="card" style="text-align:center;padding:18px;">
+      <div style="font-size:.6rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px;">Q3 영업이익률</div>
+      <div style="font-size:1.6rem;font-weight:900;color:var(--sd);margin:6px 0;">70.9%</div>
+      <div style="font-size:.7rem;color:rgba(255,255,255,.4);">역대 최고 수준</div>
+    </div>
+    <div class="card" style="text-align:center;padding:18px;">
+      <div style="font-size:.6rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px;">Q3 순이익</div>
+      <div style="font-size:1.6rem;font-weight:900;color:var(--green);margin:6px 0;">$3.6B</div>
+      <div style="font-size:.7rem;color:rgba(255,255,255,.4);">순이익률 61%</div>
+    </div>
+    <div class="card" style="text-align:center;padding:18px;">
+      <div style="font-size:.6rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px;">Q3 FCF</div>
+      <div style="font-size:1.6rem;font-weight:900;color:var(--cyan);margin:6px 0;">$3.0B</div>
+      <div style="font-size:.7rem;color:rgba(255,255,255,.4);">FCF 마진 50.3%</div>
+    </div>
+    <div class="card" style="text-align:center;padding:18px;">
+      <div style="font-size:.6rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px;">부채</div>
+      <div style="font-size:1.6rem;font-weight:900;color:var(--green);margin:6px 0;">~$0</div>
+      <div style="font-size:.7rem;color:rgba(255,255,255,.4);">Q1 $1.3B → 완전 상환</div>
+    </div>
+    <div class="card" style="text-align:center;padding:18px;">
+      <div style="font-size:.6rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px;">현금</div>
+      <div style="font-size:1.6rem;font-weight:900;color:var(--gold);margin:6px 0;">$3.74B</div>
+      <div style="font-size:.7rem;color:rgba(255,255,255,.4);">순현금 $3.53B</div>
+    </div>
+  </div>
+
+  <!-- Revenue Segments -->
+  <div class="card fade-up" style="margin-top:24px;">
+    <h3 style="font-size:1rem;font-weight:700;color:var(--b);margin-bottom:14px;">매출 구성 (Q3 FY2026)</h3>
+    <div class="seg-row">
+      <div class="seg" style="width:62%;background:linear-gradient(90deg,var(--sd),var(--sd-l));">Edge (모바일/PC) 61.6%</div>
+      <div class="seg" style="width:25%;background:var(--blue);">데이터센터 24.7%</div>
+      <div class="seg" style="width:13%;background:var(--purple);">컨슈머 13.8%</div>
+    </div>
+    <div style="margin-top:12px;padding:12px;background:rgba(59,95,255,.06);border-radius:10px;border-left:3px solid var(--blue);">
+      <span style="font-size:.78rem;color:rgba(255,255,255,.5);">데이터센터 매출 <strong style="color:var(--blue);">YoY +645%</strong> 폭증. 1년 전 12% → 현재 25%로 비중 급상승. AI 인프라 투자가 핵심 동인</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECTION 3: 마진 확장 -->
+<section>
+<div class="container">
+  <div class="fade-up">
+    <div class="sl">Margin Expansion</div>
+    <div class="st">반도체 역사상 가장 가파른 마진 확장</div>
+  </div>
+  <div class="card fade-up">
+    <h3 style="font-size:1rem;font-weight:700;color:var(--b);margin-bottom:16px;">매출총이익률 변화 (4분기)</h3>
+    <div class="bc"><div class="br"><span class="bl">Q3 FY25 (1년 전)</span><span class="bv" style="color:var(--red);">22.7%</span></div><div class="bt"><div class="bf" data-width="23" style="background:var(--red);"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">Q1 FY26</span><span class="bv" style="color:var(--sd-d);">29.9%</span></div><div class="bt"><div class="bf" data-width="30" style="background:var(--sd-d);"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">Q2 FY26</span><span class="bv" style="color:var(--sd);">51.1%</span></div><div class="bt"><div class="bf" data-width="51" style="background:var(--sd);"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">Q3 FY26</span><span class="bv" style="color:var(--green);">78.4%</span></div><div class="bt"><div class="bf" data-width="78" style="background:linear-gradient(90deg,var(--sd-l),var(--green));"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">Q4 FY26 가이던스</span><span class="bv" style="color:var(--green);">79-81%</span></div><div class="bt"><div class="bf" data-width="80" style="background:linear-gradient(90deg,var(--green),var(--cyan));"></div></div></div>
+  </div>
+</div>
+</section>
+
+<!-- SECTION 4: $42B 백로그 & 경쟁력 -->
+<section>
+<div class="container">
+  <div class="fade-up">
+    <div class="sl">Competitive Moat</div>
+    <div class="st">경쟁 우위 — $42B 계약 백로그의 힘</div>
+    <div class="sd-desc">역사적으로 변동성이 큰 NAND 비즈니스를 장기 계약 기반 사업으로 전환</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;" class="fade-up">
+    <div class="card" style="border-top:3px solid var(--gold);">
+      <div style="font-size:2.5rem;font-weight:900;color:var(--gold);margin-bottom:8px;">$42B+</div>
+      <div style="font-size:1rem;font-weight:700;color:var(--b);margin-bottom:8px;">5개 대형 계약 체결</div>
+      <p style="font-size:.82rem;color:rgba(255,255,255,.45);">하이퍼스케일러 5곳과 다년간 NBM(New Business Model) 공급 계약. $110억+ 이행보증금 확보. 선수금 $4억 이미 수령. FY27 비트 공급의 1/3 이상 확정.</p>
+    </div>
+    <div class="card" style="border-top:3px solid var(--cyan);">
+      <div style="font-size:1.3rem;margin-bottom:8px;">🏭</div>
+      <div style="font-size:1rem;font-weight:700;color:var(--b);margin-bottom:8px;">자본 경량형 모델</div>
+      <p style="font-size:.82rem;color:rgba(255,255,255,.45);">Kioxia JV를 통해 세계 최고 수준의 NAND 제조 접근. 분기 CapEx ~$45M에 불과 (경쟁사는 수십억$). 매출 대비 CapEx 비율 지속 하락. 2034년까지 JV 연장 확정.</p>
+    </div>
+    <div class="card" style="border-top:3px solid var(--purple);">
+      <div style="font-size:1.3rem;margin-bottom:8px;">🧠</div>
+      <div style="font-size:1rem;font-weight:700;color:var(--b);margin-bottom:8px;">High Bandwidth Flash (HBF)</div>
+      <p style="font-size:.82rem;color:rgba(255,255,255,.45);">SK하이닉스와 공동 개발. HBM 대비 8-16배 용량을 비슷한 가격에 제공. AI 추론 워크로드 타겟. H2 2026 샘플, 2027 초 제품 출시 예정. TAM 2배 확대 가능.</p>
+    </div>
+    <div class="card" style="border-top:3px solid var(--sd);">
+      <div style="font-size:1.3rem;margin-bottom:8px;">💾</div>
+      <div style="font-size:1rem;font-weight:700;color:var(--b);margin-bottom:8px;">세계 최초 256TB SSD</div>
+      <p style="font-size:.82rem;color:rgba(255,255,255,.45);">AI 데이터 레이크용 초대용량 엔터프라이즈 SSD. 경쟁사 대비 기술 선도. QLC Stargate 등 차세대 제품 라인업 강화. BiCS10(332층) 2026년 말 양산 예정.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECTION 5: 애널리스트 목표 주가 -->
+<section>
+<div class="container">
+  <div class="fade-up">
+    <div class="sl">Analyst Targets</div>
+    <div class="st">애널리스트 목표 주가</div>
+    <div class="sd-desc">최신 애널리스트 목표가와 투자의견</div>
+  </div>
+
+  <div class="at-grid fade-up">
+    <div class="at-card" style="border-left:3px solid var(--green);"><div><div class="at-firm">Susquehanna</div><div class="at-date">5/29</div></div><div class="at-price" style="color:var(--green);">$3,250</div></div>
+    <div class="at-card" style="border-left:3px solid var(--green);"><div><div class="at-firm">Cantor Fitzgerald</div><div class="at-date">6/8</div></div><div class="at-price" style="color:var(--green);">$2,900</div></div>
+    <div class="at-card" style="border-left:3px solid var(--green);"><div><div class="at-firm">Melius Research</div><div class="at-date">Recent</div></div><div class="at-price" style="color:var(--green);">$2,350</div></div>
+    <div class="at-card" style="border-left:3px solid var(--blue);"><div><div class="at-firm">Barclays</div><div class="at-date">5/26</div></div><div class="at-price" style="color:var(--blue);">$2,300</div></div>
+    <div class="at-card" style="border-left:3px solid var(--blue);"><div><div class="at-firm">Mizuho</div><div class="at-date">6/8</div></div><div class="at-price" style="color:var(--blue);">$2,200</div></div>
+    <div class="at-card" style="border-left:3px solid var(--blue);"><div><div class="at-firm">Bank of America</div><div class="at-date">6/8</div></div><div class="at-price" style="color:var(--blue);">$2,100</div></div>
+    <div class="at-card"><div><div class="at-firm">Citigroup</div><div class="at-date">5/19</div></div><div class="at-price" style="color:var(--sd);">$2,025</div></div>
+    <div class="at-card"><div><div class="at-firm">Morgan Stanley</div><div class="at-date">6/3</div></div><div class="at-price" style="color:var(--sd);">$1,750</div></div>
+    <div class="at-card"><div><div class="at-firm">Bernstein</div><div class="at-date">Recent</div></div><div class="at-price">$1,700</div></div>
+    <div class="at-card"><div><div class="at-firm">UBS</div><div class="at-date">5/4</div></div><div class="at-price">$1,700</div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px;" class="fade-up">
+    <div class="card" style="text-align:center;padding:20px;">
+      <div style="font-size:.6rem;color:rgba(255,255,255,.3);text-transform:uppercase;">컨센서스 평균</div>
+      <div style="font-size:1.8rem;font-weight:900;color:var(--sd);margin:6px 0;">~$1,750</div>
+      <div style="font-size:.7rem;color:rgba(255,255,255,.4);">22명 애널리스트</div>
+    </div>
+    <div class="card" style="text-align:center;padding:20px;">
+      <div style="font-size:.6rem;color:rgba(255,255,255,.3);text-transform:uppercase;">최고 목표가</div>
+      <div style="font-size:1.8rem;font-weight:900;color:var(--green);margin:6px 0;">$3,250</div>
+      <div style="font-size:.7rem;color:rgba(255,255,255,.4);">Susquehanna (+47%)</div>
+    </div>
+    <div class="card" style="text-align:center;padding:20px;">
+      <div style="font-size:.6rem;color:rgba(255,255,255,.3);text-transform:uppercase;">투자의견</div>
+      <div style="font-size:1.8rem;font-weight:900;color:var(--green);margin:6px 0;">BUY</div>
+      <div style="font-size:.7rem;color:rgba(255,255,255,.4);">15 Buy / 3 Hold / 1 Sell</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECTION 6: 목표 주가 시나리오 -->
+<section>
+<div class="container">
+  <div class="fade-up">
+    <div class="sl">Price Target Scenarios</div>
+    <div class="st">목표 주가 — 시나리오별 분석</div>
+    <div class="sd-desc">FY2027 실적 전망 기반 3가지 시나리오</div>
+  </div>
+
+  <!-- Forward PE Valuation -->
+  <div class="card fade-up" style="margin-bottom:24px;overflow-x:auto;">
+    <h3 style="font-size:1rem;font-weight:700;color:var(--b);margin-bottom:14px;">Forward P/E 기반 밸류에이션</h3>
+    <table class="ct">
+      <thead><tr><th>기준</th><th>FY27 EPS</th><th>적용 P/E</th><th>내재 주가</th><th>현재가 대비</th></tr></thead>
+      <tbody>
+        <tr><td>컨센서스 × 12x</td><td>$183</td><td>12x</td><td style="font-weight:900;color:var(--sd);">$2,197</td><td>-1%</td></tr>
+        <tr><td>컨센서스 × 15x</td><td>$183</td><td>15x</td><td style="font-weight:900;color:var(--green);">$2,746</td><td>+24%</td></tr>
+        <tr><td>컨센서스 × 20x</td><td>$183</td><td>20x</td><td style="font-weight:900;color:var(--green);">$3,661</td><td>+66%</td></tr>
+        <tr><td>Morgan Stanley × 15x</td><td>$150</td><td>15x</td><td style="font-weight:900;color:var(--blue);">$2,245</td><td>+2%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sc-grid fade-up">
+    <div class="sc bull">
+      <div class="sc-l">Bull Case</div>
+      <div class="sc-p">$3,000-3,500</div>
+      <div class="sc-u">+36~58% 상승 여력</div>
+      <div class="sc-d">FY27 매출 $45B+ 초과<br>마진 75%+ 유지<br>HBF 시장 개화<br>NBM 계약 $60B+ 확대<br>P/E 18-20x 적용</div>
+    </div>
+    <div class="sc base">
+      <div class="sc-l">Base Case</div>
+      <div class="sc-p">$2,000-2,500</div>
+      <div class="sc-u">현재 수준 횡보</div>
+      <div class="sc-d">FY27 매출 ~$43B 컨센<br>마진 60-65%로 정상화<br>P/E 12-15x 적용<br>실적 성장이 주가를<br>서서히 따라잡는 구간</div>
+    </div>
+    <div class="sc bear">
+      <div class="sc-l">Bear Case</div>
+      <div class="sc-p">$800-1,200</div>
+      <div class="sc-u">-45~64% 하락 위험</div>
+      <div class="sc-d">NAND 과잉공급 2027년<br>AI CapEx 사이클 둔화<br>마진 40-50%대 회귀<br>NBM 변동가격 하방<br>P/E 8-10x 디레이팅</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECTION 7: 촉매 & 리스크 -->
+<section>
+<div class="container">
+  <div class="fade-up">
+    <div class="sl">Catalysts & Risks</div>
+    <div class="st">성장 촉매 vs 투자 리스크</div>
+  </div>
+
+  <div class="cr-grid fade-up">
+    <div class="cr cat">
+      <div class="cr-i">🤖</div>
+      <h4>AI 추론 = NAND 수요 폭증</h4>
+      <p>AI가 훈련(GPU/HBM)에서 추론(스토리지)으로 전환 중. 추론은 대용량 SSD가 필수. 데이터센터 매출 YoY +645%가 이를 증명</p>
+    </div>
+    <div class="cr cat">
+      <div class="cr-i">📦</div>
+      <h4>NAND 구조적 공급부족</h4>
+      <p>2023-24년 투자 부진 + HBM 장비 전용으로 NAND 공급 타이트. Q1 2026 계약가 +38% 상승. 경영진은 2027년 말까지 공급부족 전망</p>
+    </div>
+    <div class="cr cat">
+      <div class="cr-i">🔮</div>
+      <h4>High Bandwidth Flash (HBF)</h4>
+      <p>HBM 대비 8-16배 용량. SK하이닉스와 공동 개발. 2027년 초 제품화 시 TAM 2배 확대. 완전히 새로운 시장 창출 가능</p>
+    </div>
+    <div class="cr cat">
+      <div class="cr-i">💵</div>
+      <h4>$60억 자사주 매입</h4>
+      <p>강력한 주가 하방 지지. 분기 FCF $3B로 자사주 매입 여력 충분. EPS 증가 효과로 주당 가치 상승</p>
+    </div>
+    <div class="cr rsk">
+      <div class="cr-i">🔄</div>
+      <h4>NAND 사이클 리스크</h4>
+      <p>마진 22% → 78%가 가능했듯이 역방향도 가능. 2027-28년 공급 정상화 시 마진 압축 불가피. 역사적으로 NAND는 최고 변동성 섹터</p>
+    </div>
+    <div class="cr rsk">
+      <div class="cr-i">🏭</div>
+      <h4>Kioxia JV 의존도</h4>
+      <p>전체 제조를 Kioxia JV에 의존. 독립적 팹 능력 제로. 지정학적 리스크, 파트너 재무 문제 등 발생 시 존속 위험. 대안 제조 경로 부재</p>
+    </div>
+    <div class="cr rsk">
+      <div class="cr-i">📊</div>
+      <h4>극단적 밸류에이션</h4>
+      <p>Trailing P/E 73.6x, 시총 $323B. 현재가가 애널리스트 컨센서스 평균 상회. IPO 이후 57배 상승. 실적이 기대에 미달 시 급격한 멀티플 축소 위험</p>
+    </div>
+    <div class="cr rsk">
+      <div class="cr-i">🎯</div>
+      <h4>고객 집중 리스크</h4>
+      <p>5개 하이퍼스케일러에 매출 집중. AI CapEx 일시 중단 시 물량·가격 동시 압축 가능. NBM 변동가격 조항으로 실제 매출이 $42B 하회 가능</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECTION 8: EPS 전망 -->
+<section>
+<div class="container">
+  <div class="fade-up">
+    <div class="sl">Earnings Trajectory</div>
+    <div class="st">EPS 성장 궤적</div>
+  </div>
+  <div class="card fade-up">
+    <div class="bc"><div class="br"><span class="bl">FY2026 컨센서스 EPS</span><span class="bv" style="color:var(--sd);">$65.45</span></div><div class="bt"><div class="bf" data-width="36" style="background:var(--sd);"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">Morgan Stanley CY2026 EPS</span><span class="bv" style="color:var(--blue);">$127.92</span></div><div class="bt"><div class="bf" data-width="70" style="background:var(--blue);"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">Morgan Stanley CY2027 EPS</span><span class="bv" style="color:var(--purple);">$149.68</span></div><div class="bt"><div class="bf" data-width="82" style="background:var(--purple);"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">FY2027 컨센서스 EPS</span><span class="bv" style="color:var(--green);">$183.05</span></div><div class="bt"><div class="bf" data-width="100" style="background:linear-gradient(90deg,var(--green),var(--cyan));"></div></div></div>
+    <div style="margin-top:14px;padding:12px;background:rgba(255,0,102,.06);border-radius:10px;border-left:3px solid var(--sd);">
+      <span style="font-size:.8rem;color:rgba(255,255,255,.5);">현재가 $2,210 ÷ FY27E EPS $183 = <strong style="color:var(--sd);">Forward P/E 12.1x</strong> — 120% 매출 성장률 대비 매우 합리적인 수준</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- VERDICT -->
+<section>
+<div class="container">
+  <div class="verdict fade-up">
+    <div class="vl">Final Verdict</div>
+    <h2>SanDisk — 목표 주가 $2,500~3,000<br>BUY (단, 분할 매수 필수)</h2>
+    <p>Forward P/E 13x, NTM EV/EBITDA 7.3x는 120% 성장 기업으로서 여전히 저평가. $42B 계약 백로그와 NAND 공급부족은 실적 가시성을 담보합니다. 다만 IPO 후 57배 상승한 주가에서의 진입은 반드시 분할 매수로 접근하세요. 다음 촉매: <strong style="color:var(--gold);">8/13 Q4 FY2026 실적 발표</strong></p>
+  </div>
+</div>
+</section>
+
+<div style="height:60px;"></div>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+const bObs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.querySelectorAll('.bf').forEach(b=>{b.style.width=b.dataset.width+'%';});}});},{threshold:.2});
+document.querySelectorAll('.bt').forEach(el=>bObs.observe(el.parentElement));
+</script>
+</body>
+</html>
